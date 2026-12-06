@@ -5,7 +5,8 @@ import express from "express";
 import proxy from "express-http-proxy";
 import morgan from "morgan";
 import cors from "cors"
-
+import { getCurrentUser } from "./controllers/user.controller.js";
+import protect from './middleware/auth.middleware.js'
 const app = express();
 app.use(express.json());
 const PORT = process.env.PORT || 8000;
@@ -18,10 +19,11 @@ app.use(cors({
 app.use(cookieParser())
 app.use(morgan("dev"))
 
-app.use("/auth", proxy(process.env.AUTH_SERVICE_URL))
+app.use("/api/auth", proxy(process.env.AUTH_SERVICE_URL))
 app.get("/", (req, res) => {
     res.json({ message: "Welcome to Achaya Gateway !" })
 })
+app.get("/api/me", protect, getCurrentUser)
 
 app.listen(PORT, () => {
     console.log(`Gateway is running on port ${PORT}`);
