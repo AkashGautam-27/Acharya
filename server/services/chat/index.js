@@ -1,19 +1,30 @@
-dotenv.config();
-import dotenv from "dotenv"
+import "dotenv/config";
 import express from "express";
 import connectDB from "./config/db.js";
+import router from "./routes/chat.routes.js";
 
+const app = express()
+app.use(express.json())
 
-const app = express();
-app.use(express.json());
+const port = process.env.PORT
 
-const PORT = process.env.PORT || 8002;
+app.use("/", router)
 
 app.get("/", (req, res) => {
-    res.json({ message: "Welcome to Achaya chat !" })
+    res.json({ message: "hello from chat" })
 })
 
-app.listen(PORT, () => {
-    console.log(`chat Service is running on port ${PORT}`);
-    connectDB();
-})
+const start = async () => {
+    try {
+        if (!port) throw new Error("PORT is required")
+        await connectDB()
+        app.listen(port, () => {
+            console.log(`CHAT is running in port ${port}`)
+        })
+    } catch (error) {
+        console.error("CHAT startup failed", error)
+        process.exit(1)
+    }
+}
+
+start()
