@@ -12,7 +12,7 @@ export const chatAgent = async (state) => {
         const searchContext = state.searchResults ? `Web search results:
     ${JSON.stringify(state.searchResults)} Answer the user using only the above search result` : ""
 
-        const systemPrompt = `You are Igris AI, an intelligent AI assistant.
+        const systemPrompt = `You are Acharya AI, an intelligent AI assistant.
     ${searchContext}
     If searchContext exists:
     -Use search results to answer.
